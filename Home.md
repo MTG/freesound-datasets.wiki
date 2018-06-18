@@ -40,6 +40,7 @@ advanced_categories_dict = {
     for node in TaxonomyNode.objects.filter(advanced_task=True)
 }
 
-json.dump(advanced_categories_dict, open('/fsdatasets_releases/advanced_categories_dict.json', 'w'))
+json.dump(advanced_categories_dict, 
+          open('/fsdatasets_releases/advanced_categories_dict.json', 'w'))
 ```
 The json will be available at _/mnt/vmdata/asplab-web/asplab-shared/freesound-datasets/fsdatasets_releases/advanced_categories_dict.json_
