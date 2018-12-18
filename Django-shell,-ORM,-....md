@@ -19,7 +19,7 @@
 `TaxonomyNode.objects.filter(advanced_task=True)`
 
 Then you can iterate though the _QuerySet_ as if it was a python list, and get some information.
-```
+```python
 qs = TaxonomyNode.objects.filter(advanced_task=True)
 for taxonomy_node in qs:
     print(taxonomy_node.name)
@@ -27,7 +27,7 @@ for taxonomy_node in qs:
 
 #### Write a file:
 Files have to be written on a folder that is mounted to an accessible folder (e.g. _/mnt/vmdata/asplab-web/asplab-shared/freesound-datasets/fsdatasets_releases:/fsdatasets_releases/_)
-```
+```python
 advanced_categories_dict = {
     node.node_id: 
     {
@@ -42,3 +42,33 @@ json.dump(advanced_categories_dict,
           open('/fsdatasets_releases/advanced_categories_dict.json', 'w'))
 ```
 The json will be available at _/mnt/vmdata/asplab-web/asplab-shared/freesound-datasets/fsdatasets_releases/advanced_categories_dict.json_
+
+
+#### Extract expert votes:
+```python
+expert_votes_info = list(Vote.objects.filter(from_expert=True).values_list(
+    'candidate_annotation__taxonomy_node__node_id',
+    'created_by__username',
+    'vote',
+    'candidate_annotation__sound_dataset__sound__freesound_id',
+))
+```
+
+#### Extract curated annotations
+##### Only positive ground truth (PP & PNP):
+```python
+GroundTruthAnnotation.objects.exclude(from_propagation=True)\
+                             .filter(from_candidate_annotations__votes__from_expert=True)\
+                             .distinct()\
+                             .values_list('taxonomy_node__node_id', 
+                                          'ground_truth', 
+                                          'sound_dataset__sound__freesound_id')
+```
+##### All candidates (includes negative ground truth):
+```python
+CandidateAnnotation.objects.filter(votes__from_expert=True)\
+                           .distinct()\
+                           .values_list('taxonomy_node__node_id', 
+                                        'ground_truth', 
+                                        'sound_dataset__sound__freesound_id')
+```
