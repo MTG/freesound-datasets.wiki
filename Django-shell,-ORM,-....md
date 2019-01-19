@@ -66,7 +66,7 @@ curated_annotations_info = list(GroundTruthAnnotation.objects.exclude(from_propa
                              .values_list('taxonomy_node__node_id', 
                                           'ground_truth', 
                                           'sound_dataset__sound__freesound_id'))
-json.dump(curated_annotations_info, open('/fsdatasets_releases/curated_annotations_info.json', 'w'))
+json.dump(curated_annotations_info, open('/fsdatasets_releases/curated_annotations_info_Jan19.json', 'w'))
 ```
 
 ##### All candidates (includes negative ground truth):
