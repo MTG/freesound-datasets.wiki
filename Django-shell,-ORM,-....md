@@ -60,20 +60,22 @@ json.dump(expert_votes_info, open('/fsdatasets_releases/expert_votes_info.json',
 #### Extract curated annotations (this is the portion of test set reviewed so far with the curation tool)
 ##### Only positive ground truth (PP & PNP):
 ```python
-curated_annotations_info = list(GroundTruthAnnotation.objects.exclude(from_propagation=True)\
-                             .filter(from_candidate_annotations__votes__from_expert=True)\
-                             .distinct()\
-                             .values_list('taxonomy_node__node_id', 
-                                          'ground_truth', 
-                                          'sound_dataset__sound__freesound_id'))
-json.dump(curated_annotations_info, open('/fsdatasets_releases/curated_annotations_info_Jan19.json', 'w'))
+curated_annotations_info_positive = list(GroundTruthAnnotation.objects.exclude(from_propagation=True)\
+                                         .filter(from_candidate_annotations__votes__from_expert=True)\
+                                         .distinct()\
+                                         .values_list('taxonomy_node__node_id', 
+                                                      'ground_truth', 
+                                                      'sound_dataset__sound__freesound_id'))
+json.dump(curated_annotations_info_positive, open('/fsdatasets_releases/curated_annotations_info_positive_Jan19.json', 'w'))
 ```
 
 ##### All candidates (includes negative ground truth):
 ```python
-CandidateAnnotation.objects.filter(votes__from_expert=True)\
-                           .distinct()\
-                           .values_list('taxonomy_node__node_id', 
-                                        'ground_truth', 
-                                        'sound_dataset__sound__freesound_id')
+curated_annotations_info_all = list(CandidateAnnotation.objects.filter(votes__from_expert=True)\
+                                    .distinct()\
+                                    .values_list('taxonomy_node__node_id', 
+                                                 'ground_truth', 
+                                                 'sound_dataset__sound__freesound_id'))
+json.dump(curated_annotations_info_all, open('/fsdatasets_releases/curated_annotations_info_all_Jan20.json', 'w'))
 ```
+
