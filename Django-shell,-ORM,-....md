@@ -58,9 +58,9 @@ json.dump(expert_votes_info, open('/fsdatasets_releases/expert_votes_info.json',
 
 
 #### Extract curated annotations (this is the portion of test set reviewed so far with the curation tool)
-##### Only positive ground truth (PP & PNP):
+##### Only positive ground truth (PP & PNP) - this includes also propagated ground truth annotations:
 ```python
-curated_annotations_info_positive = list(GroundTruthAnnotation.objects.exclude(from_propagation=True)\
+curated_annotations_info_positive = list(GroundTruthAnnotation.objects\
                                          .filter(from_candidate_annotations__votes__from_expert=True)\
                                          .distinct()\
                                          .values_list('taxonomy_node__node_id', 
