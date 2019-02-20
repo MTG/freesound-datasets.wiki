@@ -79,3 +79,16 @@ curated_annotations_info_all = list(CandidateAnnotation.objects.filter(votes__fr
 json.dump(curated_annotations_info_all, open('/fsdatasets_releases/curated_annotations_info_all_Jan20.json', 'w'))
 ```
 
+##### Only positive ground truth (PP & PNP) - this includes also propagated ground truth annotations:
+```python
+curated_annotations_posit_date = list(GroundTruthAnnotation.objects.filter(
+                                      from_candidate_annotations__votes__created_at__gte=datetime.date(2019, 2, 5), from_candidate_annotations__votes__from_expert=True)\
+                                      .distinct()\
+                                      .values_list('taxonomy_node__node_id',
+                                                   'ground_truth', 
+                                                   'sound_dataset__sound__freesound_id'))
+
+json.dump(curated_annotations_posit_date, open('/fsdatasets_releases/curated_annotations_posit_date_Feb05_Feb20.json', 'w'))
+```
+
+
