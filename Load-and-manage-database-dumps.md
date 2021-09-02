@@ -1,4 +1,4 @@
-# ANONYMIZE:
+# ANONYMIZE
 
 create db
 > psql postgres
