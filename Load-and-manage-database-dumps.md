@@ -1,4 +1,4 @@
-# ANONYMIZE
+## ANONYMIZE
 
 create db
 > psql postgres
@@ -19,7 +19,7 @@ pg_dump fsdatasets_dump | gzip > fsdatasets_ANON.sql.gz
 
 
 
-# LOAD NEW DATABSE DUMP
+## LOAD NEW DATABSE DUMP
 
 start db service
 > docker-compose up db
